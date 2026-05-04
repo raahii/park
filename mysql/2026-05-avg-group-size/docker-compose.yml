@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:8.0
+    command: mysqld --character-set-server=utf8mb4
+    ports:
+      - "3306:3306"
+    working_dir: /home/sql
+    environment:
+      - MYSQL_ROOT_PASSWORD=pass
+      - MYSQL_DATABASE=ticket_manage_saas
+      - TZ=Asia/Tokyo
+    volumes:
+      - ./data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
